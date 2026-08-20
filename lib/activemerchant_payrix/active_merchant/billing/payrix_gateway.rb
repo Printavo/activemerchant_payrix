@@ -1,4 +1,5 @@
 require "activemerchant"
+require "http"
 
 # API Documentation: https://portal.payrix.com/docs/api
 

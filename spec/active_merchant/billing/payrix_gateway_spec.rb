@@ -333,4 +333,22 @@ RSpec.describe ActiveMerchant::Billing::PayrixGateway, :vcr do
       end
     end
   end
+
+  describe "#decision" do
+    subject { gateway.decision(transaction_id) }
+
+    let(:transaction_id) { "t1_txn_627ac6be1da3ad2e0858d91" }
+
+    context "when the gateway is not in test mode" do
+      let(:gateway) { described_class.new(private_token:, test: false) }
+
+      it "requests the risk decision summary for the transaction" do
+        expect(subject.code).to eq(200)
+      end
+    end
+
+    context "when the gateway is in test mode" do
+      it { is_expected.to eq(nil) }
+    end
+  end
 end
