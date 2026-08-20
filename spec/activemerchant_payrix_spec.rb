@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "open3"
+
 RSpec.describe ActivemerchantPayrix do
   it "has a version number" do
     expect(ActivemerchantPayrix::VERSION).not_to be nil
@@ -74,6 +76,18 @@ RSpec.describe ActivemerchantPayrix do
 
         it { is_expected.to eq(payrix_env) }
       end
+    end
+  end
+
+  describe "requiring the library" do
+    # The suite pulls http.rb in through WebMock, so the constant the gateway
+    # needs can only be checked in a process that requires the library alone.
+    subject { Open3.capture2(RbConfig.ruby, "-Ilib", "-e", probe).first }
+
+    let(:probe) { 'require "activemerchant_payrix"; print defined?(HTTP) ? "loaded" : "missing"' }
+
+    it "resolves the HTTP client that PayrixGateway#decision calls" do
+      expect(subject).to eq("loaded")
     end
   end
 end

@@ -30,9 +30,11 @@ Gem::Specification.new do |spec|
 
   # Our dependencies
   spec.add_dependency "activemerchant", "~> 1.126"
+  spec.add_dependency "http", "~> 6.0.4"
 
   spec.add_development_dependency "rspec", "~> 3.12"
   spec.add_development_dependency "vcr", "~> 6.1"
+  spec.add_development_dependency "webmock", "~> 3.25"
 
   # Guide and more gemspec details here: https://bundler.io/guides/creating_gem.html
 end
