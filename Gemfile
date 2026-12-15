@@ -10,4 +10,4 @@ gem "standard", "~> 1.36"
 gem "http", "~>6.0.4"
 
 gem 'nokogiri', '>= 1.19.4'
-gem 'activesupport', '>= 7.2.3.1'
+gem "activesupport", ">= 8.1.4.1"
